@@ -53,14 +53,14 @@ export default class SWADEDiceMap extends GenericDiceMap {
 
 		if (add_wild) {
 			if (!game.settings.get("dice-calculator", "wildDieBehavior")) {
-				return `{${qty === "" ? 1 : qty}${dice}${roll_suffix},1d6${roll_suffix}}kh`;
+				return `{${qty === "" ? 1 : qty}${dice}${roll_suffix},1dw${roll_suffix}}kh`;
 			}
 
 			dice = dice.replace("(", "").replace(")", "");
 			if (!Number.isNumeric(qty)) {
-				return `{1(${dice})${roll_suffix}.*,1d6${roll_suffix}}kh(?<qty>\\d*)`;
+				return `{1(${dice})${roll_suffix}.*,1dw${roll_suffix}}kh(?<qty>\\d*)`;
 			}
-			return `{${`1${dice}${roll_suffix},`.repeat(qty)}1d6${roll_suffix}}kh${qty}`;
+			return `{${`1${dice}${roll_suffix},`.repeat(qty)}1dw${roll_suffix}}kh${qty}`;
 		}
 		return `${qty === "" ? 1 : qty}${dice}${roll_suffix}`;
 	}
