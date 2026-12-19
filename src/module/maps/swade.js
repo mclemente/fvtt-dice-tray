@@ -23,9 +23,15 @@ export default class SWADEDiceMap extends GenericDiceMap {
 				name: "DICE_TRAY.SETTINGS.SWADE.wildDieBehavior.name",
 				hint: "DICE_TRAY.SETTINGS.SWADE.wildDieBehavior.hint",
 				default: false,
-				type: Boolean
+				type: Boolean,
+				onChange: (v) => CONFIG.DICETRAY._wildDieBehavior = v
 			}
 		};
+	}
+
+	get wildDieBehavior() {
+		this._wildDieBehavior ??= game.settings.get("dice-calculator", "wildDieBehavior");
+		return this._wildDieBehavior;
 	}
 
 	_extraButtonsLogic(html) {
@@ -44,25 +50,21 @@ export default class SWADEDiceMap extends GenericDiceMap {
 	}
 
 	rawFormula(qty, dice, html) {
-		let roll_suffix = "";
-		let add_wild = html.querySelector(".dice-tray__advantage").classList.contains("active");
+		const isAce = html.querySelector(".dice-tray__disadvantage").classList.contains("active");
+		const isWild = html.querySelector(".dice-tray__advantage").classList.contains("active");
+		const rollSuffix = isAce ? "x" : "";
 
-		if (html.querySelector(".dice-tray__disadvantage").classList.contains("active")) {
-			roll_suffix = "x=";
-		}
-
-		if (add_wild) {
-			if (!game.settings.get("dice-calculator", "wildDieBehavior")) {
-				return `{${qty === "" ? 1 : qty}${dice}${roll_suffix},1d6${roll_suffix}}kh`;
+		if (isWild) {
+			if (!this.wildDieBehavior) {
+				return `{${qty === "" ? 1 : qty}${dice}${rollSuffix},1dw}kh`;
 			}
 
 			dice = dice.replace("(", "").replace(")", "");
 			if (!Number.isNumeric(qty)) {
-				return `{1(${dice})${roll_suffix}.*,1d6${roll_suffix}}kh(?<qty>\\d*)`;
+				return `{1(${dice})${rollSuffix}.*,1dw}kh(?<qty>\\d*)`;
 			}
-			return `{${`1${dice}${roll_suffix},`.repeat(qty)}1d6${roll_suffix}}kh${qty}`;
+			return `{${`1${dice}${rollSuffix},`.repeat(qty)}1dw}kh${qty}`;
 		}
-		return `${qty === "" ? 1 : qty}${dice}${roll_suffix}`;
+		return `${qty === "" ? 1 : qty}${dice}${rollSuffix}`;
 	}
 }
-
