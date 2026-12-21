@@ -371,6 +371,7 @@ export default class TemplateDiceMap {
 
 				html.querySelector('input[name="dice.tray.modifier"]').value = modVal;
 				this.applyModifier(html);
+				event.target.blur();
 			});
 		});
 		/** Clicking the Roll button clears and hides all orange number flags, and unmark the KH/KL keys */
