@@ -324,21 +324,31 @@ export default class TemplateDiceMap {
 
 		// Handle correcting the modifier math if it's null.
 		const diceTrayInput = html.querySelector(".dice-tray__input");
+		diceTrayInput?.addEventListener("keydown", (event) => {
+			if (event.code === "Enter") {
+				event.preventDefault();
+				event.target.blur();
+			}
+		});
 		diceTrayInput?.addEventListener("input", (event) => {
-			let modVal = Number(event.target.value);
-			modVal = Number.isNaN(modVal) ? 0 : modVal;
-			event.target.value = modVal;
-			this.applyModifier(html, { noFocus: true });
+			const input = event.target;
+			if (Number.isNumeric(input.value)) input.value = Number(input.value) || 0;
+			this.applyModifier(html);
 		});
 		diceTrayInput?.addEventListener("wheel", (event) => {
+			const input = event.target;
 			const diff = event.deltaY < 0 ? 1 : -1;
-			let modVal = event.currentTarget.value;
-			modVal = Number.isNaN(modVal) ? 0 : Number(modVal);
-			event.currentTarget.value = modVal + diff;
-			this.applyModifier(html, { noFocus: true });
+			input.value = (Number(input.value) || 0) + diff;
+			this.applyModifier(html);
+			this.textarea.focus();
 		});
 		diceTrayInput?.addEventListener("focus", (event) => {
 			diceTrayInput.select();
+		});
+		diceTrayInput?.addEventListener("blur", (event) => {
+			const input = event.target;
+			if (!Number.isNumeric(input.value)) input.value = 0;
+			this.applyModifier(html);
 		});
 
 		// Handle +/- buttons near the modifier input.
@@ -385,7 +395,7 @@ export default class TemplateDiceMap {
 					this.reset();
 					event.stopImmediatePropagation();
 				}
-			} catch(err) {
+			} catch (err) {
 				// Unable to Parse Data, Return Event
 				return event;
 			}
@@ -525,9 +535,7 @@ export default class TemplateDiceMap {
 	applyModifier(html, options = {}) {
 		const modInput = html.querySelector(".dice-tray__input");
 		if (!modInput) return;
-		const modVal = Number(modInput.value);
-
-		if (modInput.length === 0 || isNaN(modVal)) return;
+		const modVal = Number(modInput.value) || 0;
 
 		let modString = "";
 		if (modVal > 0) {
@@ -680,16 +688,16 @@ export default class TemplateDiceMap {
 	}
 
 	/**
-     * Process a formula to apply advantage or disadvantage. Should be used
-     * within a regex replacer function's callback.
-     *
-     * @param {string} count Current dice count in the formula.
-     * @param {string} dice Current dice in the formula.
-     * @param {string} khl Current kh/kl in the formula.
-     * @param {number} countDiff Integer to adjust the dice count by.
-     * @param {string} newKhl Formula of the button (kh or kl).
-     * @returns {object} Object with content and count keys.
-     */
+	 * Process a formula to apply advantage or disadvantage. Should be used
+	 * within a regex replacer function's callback.
+	 *
+	 * @param {string} count Current dice count in the formula.
+	 * @param {string} dice Current dice in the formula.
+	 * @param {string} khl Current kh/kl in the formula.
+	 * @param {number} countDiff Integer to adjust the dice count by.
+	 * @param {string} newKhl Formula of the button (kh or kl).
+	 * @returns {object} Object with content and count keys.
+	 */
 	updateDiceKeep(count, dice, khl, countDiff, newKhl) {
 		// Start by getting the current number of dice (minimum 1).
 		const keep = Number.isNumeric(count) ? Math.max(Number(count), 1) : 1;
