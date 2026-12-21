@@ -332,7 +332,9 @@ export default class TemplateDiceMap {
 		});
 		diceTrayInput?.addEventListener("input", (event) => {
 			const input = event.target;
-			if (Number.isNumeric(input.value)) input.value = Number(input.value) || 0;
+			if (Number.isNumeric(input.value) || !["-", ""].includes(input.value)) {
+				input.value = Number(input.value) || 0;
+			}
 			this.applyModifier(html);
 		});
 		diceTrayInput?.addEventListener("wheel", (event) => {
