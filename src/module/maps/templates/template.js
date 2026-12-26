@@ -357,22 +357,14 @@ export default class TemplateDiceMap {
 		html.querySelectorAll("button.dice-tray__math")?.forEach((button) => {
 			button.addEventListener("click", (event) => {
 				event.preventDefault();
-				let modVal = Number(html.querySelector('input[name="dice.tray.modifier"]').value);
-				modVal = Number.isNaN(modVal) ? 0 : modVal;
+				const { formula } = event.currentTarget.dataset;
 
-				switch (event.currentTarget.dataset.formula) {
-					case "+1":
-						modVal += 1;
-						break;
-					case "-1":
-						modVal -= 1;
-						break;
-					default:
-						break;
+				if (Number.isNumeric(formula)) {
+					const modVal = html.querySelector('input[name="dice.tray.modifier"]');
+					modVal.value = (Number(modVal.value) || 0) + Number(formula);
+					this.applyModifier(html);
 				}
 
-				html.querySelector('input[name="dice.tray.modifier"]').value = modVal;
-				this.applyModifier(html);
 				event.target.blur();
 			});
 		});
