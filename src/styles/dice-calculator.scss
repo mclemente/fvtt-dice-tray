@@ -25,58 +25,68 @@
 	.dice-tray__stacked {
 		height: 30px;
 
-		&.flexcol > * {
+		&.flexcol>* {
 			flex: 1;
 		}
 
 		button {
 			min-height: initial;
-			font-size: 10px;
+			font-size: var(--font-size-10);
 			line-height: 1;
 			text-transform: uppercase;
 
 			&:first-child {
 				border-radius: $border-radius $border-radius 0 0;
 			}
+
 			&:last-child {
 				border-radius: 0 0 $border-radius $border-radius;
 			}
 		}
 
 	}
+
 	.dice-tray__drawer button,
 	.dice-tray__buttons,
 	.dice-tray__math,
 	.dice-tray__input {
 		height: 30px;
 	}
+
 	.dice-tray__buttons {
-		> .dice-tray__button:first-child {
+		>.dice-tray__button:first-child {
 			border-radius: $border-radius 0 0 $border-radius;
 		}
+
 		.dice-tray__button,
 		#dice-tray-math button {
 			border-radius: 0;
 		}
-		> .dice-tray__button:last-child,
+
+		>.dice-tray__button:last-child,
 		.dice-tray__roll {
 			border-radius: 0 $border-radius $border-radius 0;
 		}
 	}
+
 	.dice-tray__math {
 		#dice-tray-math {
 			margin: 0 0 0 .2rem;
 		}
 	}
+
 	.dice-tray__math__buttons {
 		margin-top: 2px;
 	}
+
 	.dice-tray__input {
 		border-radius: 0;
 	}
+
 	.flexrow {
 		flex-wrap: nowrap;
 	}
+
 	.dice-tray__drawer {
 		position: fixed;
 		// The anchor-position is set in JS when listeners are applied
@@ -88,18 +98,23 @@
 		&.flexcol {
 			flex-direction: column-reverse;
 		}
+
 		button {
 			transition: none;
+
 			.dice-tray__flag {
 				@extend %drawer-flag-style
 			}
+
 			&:last-child {
 				border-radius: $border-radius $border-radius 0 0;
 			}
+
 			&:not(:hover) {
 				border: 1px solid #888;
 				border-bottom: none;
 				padding-bottom: 1px;
+
 				&:not(:last-child) {
 					border-top: none;
 					padding-top: 1px;
@@ -107,8 +122,10 @@
 			}
 		}
 	}
+
 	button {
 		@extend %dice-tray-style;
+		font-size: var(--font-size-16);
 		display: flex;
 		flex-direction: row;
 		align-items: center;
@@ -116,37 +133,50 @@
 		position: relative;
 		height: inherit;
 		min-height: 1rem;
+
 		&:focus {
 			outline: none;
 		}
+
 		&:hover {
 			color: $orange;
+
 			div.dice {
 				background-color: var(--color-light-1);
 			}
 		}
+
 		svg {
 			width: 100%;
 			height: auto;
 			transition: all ease-in-out 0.25s;
+
 			* {
 				fill: $white;
 			}
 		}
+
+		i.fas,
+		i.far {
+			font-size: var(--font-size-18);
+		}
+
 		img {
 			border: none;
 		}
+
 		div.dice {
 			height: 100%;
 			aspect-ratio: 1/1;
 			background-color: var(--color-light-2);
 		}
+
 		.dice-tray__flag {
 			position: absolute;
 			bottom: calc(100% - 2px);
 			left: 0;
 			right: 0;
-			font-size: 14px;
+			font-size: var(--font-size-14);
 			height: 18px;
 			line-height: 1;
 			background-color: $orange;
@@ -157,33 +187,40 @@
 			border-radius: $border-radius $border-radius 0 0;
 			max-height: 18px;
 			transition: all ease-in-out 0.15s;
+
 			&:hover {
 				background-color: $orange;
 				color: $white;
 			}
+
 			&:focus {
 				background-color: $orange;
 				color: $white;
 			}
+
 			&.hide {
 				max-height: 0;
 			}
 		}
+
 		&.dice-tray__button {
-			div.dice + span.dice-label {
+			div.dice+span.dice-label {
 				padding-right: 0.25rem;
 			}
+
 			&:has(+ .dice-tray__drawer:not([hidden])) {
 				.dice-tray__flag {
 					@extend %drawer-flag-style
 				}
 			}
 		}
+
 		&.dice-tray__roll {
 			&:hover {
 				@include hover-style($orange);
 			}
 		}
+
 		&.dice-tray__math--sub {
 			border-radius: 6px 0 0 6px;
 
@@ -191,6 +228,7 @@
 				@include hover-style($orange);
 			}
 		}
+
 		&.dice-tray__math--add {
 			border-radius: 0 $border-radius $border-radius 0;
 
@@ -200,28 +238,35 @@
 				color: $white;
 			}
 		}
+
 		&.dice-tray__advantage {
 			&:hover {
 				@include hover-style($green, true);
 			}
+
 			&.active {
 				@include active-style($green);
 			}
 		}
+
 		&.dice-tray__disadvantage {
 			&:hover {
 				@include hover-style($orange, true);
 			}
+
 			&.active {
 				@include active-style($orange);
 			}
 		}
 	}
+
 	input[type="text"] {
 		@extend %dice-tray-style;
+		font-size: var(--font-size-18);
 		display: block;
 		color: $white;
 		text-align: center;
+
 		&:focus {
 			background: var(--color-cool-5);
 			border-color: $orange;
@@ -229,12 +274,14 @@
 		}
 	}
 }
+
 .dice-tray-row-settings {
 	.form-group {
-		> label {
+		>label {
 			flex: 2;
 		}
 	}
+
 	.sidebar-preview {
 		width: var(--sidebar-width);
 		margin: auto;
@@ -249,10 +296,12 @@
 				.dice-tray__buttons {
 					height: unset;
 					min-height: 30px;
+
 					button {
 						height: 30px;
 						flex: 0 0 calc(100% / 7);
 					}
+
 					&.flexrow {
 						flex-wrap: wrap;
 					}
@@ -268,6 +317,7 @@ body {
 			.dice-tray-row-settings {
 				.sidebar-preview {
 					.dice-tray {
+
 						button,
 						input {
 							&:not(:hover) {
@@ -279,6 +329,7 @@ body {
 			}
 		}
 	}
+
 	&:has(#interface.theme-light) {
 		.application {
 			@include dice-tray-theme;
