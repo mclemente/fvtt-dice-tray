@@ -542,7 +542,7 @@ export default class TemplateDiceMap {
 		const chat = this.textarea;
 		const chatVal = String(chat.value);
 
-		const matchString = /(\+|-)(\d+)$/;
+		const matchString = /(\+|-)(\d+)(?!\w)/;
 		if (matchString.test(chatVal)) {
 			chat.value = chatVal.replace(matchString, modString);
 		} else if (chatVal !== "") {
