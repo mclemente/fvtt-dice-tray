@@ -64,6 +64,14 @@ Hooks.once("i18nInit", () => {
 
 Hooks.once("ready", () => {
 	if (game.settings.get("dice-calculator", "autoOpenPopout")) CONFIG.DICETRAY.togglePopout();
+	const enableDiceTray = game.settings.get("dice-calculator", "enableDiceTray");
+	const hasRunUser = game.settings.get("dice-calculator", "hasRunUser");
+	// Assume that someone who installs Dice Tray prefers it over PF2e HUD's, unless they've already disabled it
+	if (!hasRunUser.pf2eHud && game.modules.get("pf2e-hud")?.active) {
+		hasRunUser.pf2eHud = true;
+		if (enableDiceTray) game.settings.set("pf2e-hud", "dice.enabled", false);
+		game.settings.set("dice-calculator", "hasRunUser", hasRunUser);
+	}
 });
 
 function getProviderString(regex) {

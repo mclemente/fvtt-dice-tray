@@ -126,6 +126,14 @@ export function registerSettings() {
 		onChange: (v) => { CONFIG.DICETRAY._rightClickCommand = v; }
 	});
 
+	// Collection of bespoke "one-off" checks
+	game.settings.register("dice-calculator", "hasRunUser", {
+		scope: "user",
+		config: false,
+		default: {},
+		type: Object
+	});
+
 	for (const [key, data] of Object.entries(CONFIG.DICETRAY.settings)) {
 		game.settings.register("dice-calculator", key, foundry.utils.mergeObject(
 			{
@@ -138,10 +146,10 @@ export function registerSettings() {
 }
 
 class BaseDiceField extends SchemaField {
-	constructor(options={}, context={}) {
+	constructor(options = {}, context = {}) {
 		super({
 			key: new StringField(),
-			img: new FilePathField({categories: ["IMAGE"]}),
+			img: new FilePathField({ categories: ["IMAGE"] }),
 			alternative: new BooleanField(),
 			label: new StringField(),
 			tooltip: new StringField(),
@@ -151,7 +159,7 @@ class BaseDiceField extends SchemaField {
 }
 
 class DiceField extends BaseDiceField {
-	constructor(options={}, context={}) {
+	constructor(options = {}, context = {}) {
 		super(options, context);
 		this.fields.drawer = new TypedObjectField(new BaseDiceField(), { nullable: true });
 	}
