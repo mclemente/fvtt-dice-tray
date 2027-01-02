@@ -1,27 +1,31 @@
 import GenericDiceMap from "./templates/template.js";
 
 export default class demonlordDiceMap extends GenericDiceMap {
+	/** @inheritdoc */
 	get rows() {
 		const { d3, d6, d20 } = this.dice;
 		return [{ d3, d6, d20 }];
 	}
 
+	/** @inheritdoc */
 	get buttonFormulas() {
 		return {
 			kh: "+",
-			kl: "-"
+			kl: "-",
 		};
 	}
 
+	/** @inheritdoc */
 	get labels() {
 		return {
 			advantage: game.i18n.localize("DL.DialogBoon"),
 			adv: game.i18n.localize("DL.DialogBoon"),
 			disadvantage: game.i18n.localize("DL.DialogBane"),
-			dis: game.i18n.localize("DL.DialogBane")
+			dis: game.i18n.localize("DL.DialogBane"),
 		};
 	}
 
+	/** @inheritdoc */
 	_extraButtonsLogic(html) {
 		const buttons = html.querySelectorAll(".dice-tray__ad");
 		for (const button of buttons) {
@@ -56,4 +60,3 @@ export default class demonlordDiceMap extends GenericDiceMap {
 		}
 	}
 }
-

@@ -3,20 +3,23 @@ import GenericDiceMap from "./templates/template.js";
 export default class SWADEDiceMap extends GenericDiceMap {
 	removeAdvOnRoll = false;
 
+	/** @inheritdoc */
 	get rows() {
 		const { d4, d6, d8, d10, d12 } = this.dice;
 		return [{ d4, d6, d8, d10, d12 }];
 	}
 
+	/** @inheritdoc */
 	get labels() {
 		return {
 			advantage: game.i18n.localize("DICE_TRAY.WildDie"),
 			adv: game.i18n.localize("DICE_TRAY.Wild"),
 			disadvantage: game.i18n.localize("DICE_TRAY.ExplodingDie"),
-			dis: game.i18n.localize("DICE_TRAY.Ace")
+			dis: game.i18n.localize("DICE_TRAY.Ace"),
 		};
 	}
 
+	/** @inheritdoc */
 	get settings() {
 		return {
 			wildDieBehavior: {
@@ -24,16 +27,21 @@ export default class SWADEDiceMap extends GenericDiceMap {
 				hint: "DICE_TRAY.SETTINGS.SWADE.wildDieBehavior.hint",
 				default: false,
 				type: Boolean,
-				onChange: (v) => CONFIG.DICETRAY._wildDieBehavior = v
-			}
+				onChange: (v) => CONFIG.DICETRAY._wildDieBehavior = v,
+			},
 		};
 	}
 
+	/**
+	 * Returns the value of the Wild Die Behavior setting.
+	 * @returns {boolean}
+	 */
 	get wildDieBehavior() {
 		this._wildDieBehavior ??= game.settings.get("dice-calculator", "wildDieBehavior");
 		return this._wildDieBehavior;
 	}
 
+	/** @inheritdoc */
 	_extraButtonsLogic(html) {
 		const advantage = html.querySelector(".dice-tray__advantage");
 		const disadvantage = html.querySelector(".dice-tray__disadvantage");
@@ -49,6 +57,7 @@ export default class SWADEDiceMap extends GenericDiceMap {
 		});
 	}
 
+	/** @inheritdoc */
 	rawFormula(qty, dice, html) {
 		const isAce = html.querySelector(".dice-tray__disadvantage").classList.contains("active");
 		const isWild = html.querySelector(".dice-tray__advantage").classList.contains("active");

@@ -4,13 +4,15 @@ export default class dccDiceMap extends GenericDiceMap {
 	// Redundant, buttons don't keep lit up on use
 	removeAdvOnRoll = false;
 
+	/** @inheritdoc */
 	get buttonFormulas() {
 		return {
 			kh: "+1",
-			kl: "-1"
+			kl: "-1",
 		};
 	}
 
+	/** @inheritdoc */
 	get rows() {
 		return [
 			{
@@ -34,15 +36,17 @@ export default class dccDiceMap extends GenericDiceMap {
 		];
 	}
 
+	/** @inheritdoc */
 	get labels() {
 		return {
 			advantage: "DICE_TRAY.PlusOneDieLong",
 			adv: "DICE_TRAY.PlusOneDie",
 			disadvantage: "DICE_TRAY.MinusOneDieLong",
-			dis: "DICE_TRAY.MinusOneDie"
+			dis: "DICE_TRAY.MinusOneDie",
 		};
 	}
 
+	/** @inheritdoc */
 	_extraButtonsLogic(html) {
 		const buttons = html.querySelectorAll(".dice-tray__ad");
 		for (const button of buttons) {

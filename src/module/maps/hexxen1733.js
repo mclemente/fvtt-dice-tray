@@ -1,39 +1,42 @@
 import GenericDiceMap from "./templates/template.js";
 export default class HeXXen1733DiceMap extends GenericDiceMap {
-	/** Shows the KH/KL buttons */
+	/** Shows the KH/KL buttons. */
 	showExtraButtons = false;
 
+	/** @inheritdoc */
 	get dice() {
 		return {
 			h: {
 				tooltip: "HeXXenwürfel",
 				img: "systems/hexxen-1733/img/dice/svg/erfolgswuerfel_einfach.svg",
-				color: "#00a806"
+				color: "#00a806",
 			},
 			s: {
 				tooltip: "Segnungswürfel",
 				img: "systems/hexxen-1733/img/dice/svg/erfolgswuerfel_doppel.svg",
-				color: "#d1c5a8"
+				color: "#d1c5a8",
 			},
 			b: {
 				tooltip: "Blutwürfel",
 				img: "systems/hexxen-1733/img/dice/svg/blutwuerfel_3.svg",
-				color: "#a74937"
+				color: "#a74937",
 			},
 			e: {
 				tooltip: "Elixierwürfel",
 				img: "systems/hexxen-1733/img/dice/svg/elixirwuerfel_5.svg",
-				color: "#4c7ba0"
+				color: "#4c7ba0",
 			},
-			...super.dice
+			...super.dice,
 		};
 	}
 
+	/** @inheritdoc */
 	get rows() {
 		const { h, s, b, e } = this.dice;
 		return [{ h, s, b, e }];
 	}
 
+	/** @inheritdoc */
 	applyModifier(html) {
 		const modInput = html.querySelector(".dice-tray__input");
 		if (!modInput) return;
@@ -42,12 +45,10 @@ export default class HeXXen1733DiceMap extends GenericDiceMap {
 		if (modInput.length === 0 || isNaN(modVal)) return;
 
 		let modString = "";
-		let modTemp = "";
 		if (modVal > 0) {
 			modString = `${modVal}+`;
 		} else if (modVal < 0) {
-			modTemp = Math.abs(modVal);
-			modString = `${modTemp}-`;
+			modString = `${Math.abs(modVal)}-`;
 		}
 
 		const chat = this.textarea;
@@ -68,6 +69,7 @@ export default class HeXXen1733DiceMap extends GenericDiceMap {
 		}
 	}
 
+	/** @inheritdoc */
 	updateChatDice(dataset, direction, html) {
 		const chat = this.textarea;
 		let currFormula = String(chat.value);
@@ -99,7 +101,7 @@ export default class HeXXen1733DiceMap extends GenericDiceMap {
 			qty = direction === "add" ? parts.qty + (qty || 1) : parts.qty - (qty || 1);
 
 			if (!qty && direction === "sub") {
-				let regexxx =`${this.rawFormula("(\\d+)", `(${matchDice})`, html)}(?=[0-9]|$)`;
+				let regexxx = `${this.rawFormula("(\\d+)", `(${matchDice})`, html)}(?=[0-9]|$)`;
 				const newMatchString = new RegExp(regexxx);
 				currFormula = currFormula.replace(newMatchString, "");
 				if (!(/(\d+[hsbe+-])/.test(currFormula))) {

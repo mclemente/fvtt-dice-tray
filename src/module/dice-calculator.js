@@ -1,5 +1,3 @@
-import * as keymaps from "./maps/_module.js";
-
 import { KEYS } from "./maps/_keys.js";
 import { registerSettings } from "./settings.js";
 
@@ -7,18 +5,13 @@ import { registerSettings } from "./settings.js";
 Hooks.once("init", () => {
 	foundry.applications.handlebars.loadTemplates({
 		"dice-tray.button": "modules/dice-calculator/templates/button.hbs",
-		"dice-tray.tray": "modules/dice-calculator/templates/tray.hbs"
+		"dice-tray.tray": "modules/dice-calculator/templates/tray.hbs",
 	});
 });
 
 Hooks.once("i18nInit", () => {
-	const newMaps = foundry.utils.deepClone(keymaps);
-
-	Hooks.callAll("dice-calculator.keymaps", newMaps, newMaps.Template);
-	const supportedSystemMaps = Object.keys(newMaps).join("|");
-	const systemMapsRegex = new RegExp(`^(${supportedSystemMaps})$`);
-	const providerStringMaps = getProviderString(systemMapsRegex) || "Template";
-	CONFIG.DICETRAY = new newMaps[providerStringMaps]();
+	const provider = KEYS[game.system.id] ?? KEYS.Template;
+	CONFIG.DICETRAY = new provider();
 
 	registerSettings();
 	game.keybindings.register("dice-calculator", "popout", {
@@ -31,7 +24,7 @@ Hooks.once("i18nInit", () => {
 				tool.active = !tool.active;
 				ui.controls.render();
 			}
-		}
+		},
 	});
 	if (game.settings.get("dice-calculator", "enableDiceTray")) {
 		let wasAtBottom = true;
@@ -74,16 +67,9 @@ Hooks.once("ready", () => {
 	}
 });
 
-function getProviderString(regex) {
-	const id = game.system.id;
-	if (id in KEYS) {
-		return KEYS[id];
-	} else if (regex.test(id)) {
-		return id;
-	}
-	return "";
-}
-
+/**
+ * Moves the tray when the chatlog is collapsed or expanded.
+ */
 function moveDiceTray() {
 	const inputElement = document.getElementById("chat-message");
 	inputElement.insertAdjacentElement("afterend", CONFIG.DICETRAY.element);

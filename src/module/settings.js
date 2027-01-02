@@ -1,8 +1,12 @@
 import { DiceRowSettings } from "./forms/DiceRowSettings";
 
 const {
-	ArrayField, BooleanField, ColorField, FilePathField, SchemaField, StringField, TypedObjectField
+	ArrayField, BooleanField, ColorField, FilePathField, SchemaField, StringField, TypedObjectField,
 } = foundry.data.fields;
+
+/**
+ * Registers the module's settings.
+ */
 export function registerSettings() {
 	game.settings.registerMenu("dice-calculator", "DiceRowSettings", {
 		name: "DICE_TRAY.SETTINGS.DiceRowSettings",
@@ -19,7 +23,7 @@ export function registerSettings() {
 		config: true,
 		default: true,
 		type: Boolean,
-		requiresReload: true
+		requiresReload: true,
 	});
 
 	game.settings.register("dice-calculator", "hideAdv", {
@@ -28,7 +32,7 @@ export function registerSettings() {
 		scope: "world",
 		config: false,
 		default: false,
-		type: Boolean
+		type: Boolean,
 	});
 
 	// Menu Settings
@@ -39,8 +43,8 @@ export function registerSettings() {
 		default: !diceRows.length ? CONFIG.DICETRAY.dice : Object.fromEntries(
 			Object.entries(CONFIG.DICETRAY.dice)
 				.filter(([key]) =>
-					!diceRows.some((r) => r[key] && Object.values(r).some((d) => d.drawer?.[key]))
-				)
+					!diceRows.some((r) => r[key] && Object.values(r).some((d) => d.drawer?.[key])),
+				),
 		),
 		type: new TypedObjectField(new BaseDiceField()),
 	});
@@ -69,7 +73,7 @@ export function registerSettings() {
 		scope: "world",
 		config: false,
 		default: hideNumberButtons,
-		type: Boolean
+		type: Boolean,
 	});
 	game.settings.register("dice-calculator", "hideRollButton", {
 		scope: "world",
@@ -90,7 +94,7 @@ export function registerSettings() {
 			all: game.i18n.localize("DICE_TRAY.SETTINGS.popout.options.all"),
 		},
 		type: String,
-		onChange: async () => await ui.controls.render({ reset: true })
+		onChange: async () => await ui.controls.render({ reset: true }),
 	});
 
 	game.settings.register("dice-calculator", "autoOpenPopout", {
@@ -99,14 +103,14 @@ export function registerSettings() {
 		scope: "user",
 		config: true,
 		default: false,
-		type: Boolean
+		type: Boolean,
 	});
 
 	game.settings.register("dice-calculator", "popoutPosition", {
 		scope: "user",
 		config: false,
 		default: {},
-		type: Object
+		type: Object,
 	});
 
 	game.settings.register("dice-calculator", "rightClickCommand", {
@@ -119,11 +123,11 @@ export function registerSettings() {
 			blank: false,
 			choices: {
 				decrease: "DICE_TRAY.SETTINGS.rightClickCommand.options.decrease",
-				roll: "DICE_TRAY.SETTINGS.rightClickCommand.options.roll"
+				roll: "DICE_TRAY.SETTINGS.rightClickCommand.options.roll",
 			},
-			initial: "decrease"
+			initial: "decrease",
 		}),
-		onChange: (v) => { CONFIG.DICETRAY._rightClickCommand = v; }
+		onChange: (v) => { CONFIG.DICETRAY._rightClickCommand = v; },
 	});
 
 	// Collection of bespoke "one-off" checks
@@ -131,16 +135,16 @@ export function registerSettings() {
 		scope: "user",
 		config: false,
 		default: {},
-		type: Object
+		type: Object,
 	});
 
 	for (const [key, data] of Object.entries(CONFIG.DICETRAY.settings)) {
 		game.settings.register("dice-calculator", key, foundry.utils.mergeObject(
 			{
 				scope: "world",
-				config: true
+				config: true,
 			},
-			data
+			data,
 		));
 	}
 }

@@ -1,44 +1,44 @@
 <div>
-    <fieldset>
-        <div class="form-group">
-            <label for="compactMode">{{localize "DICE_TRAY.DiceRows.compactMode.label"}}</label>
-            <div class="form-fields">
-                <input id="compactMode" type="checkbox" name="compactMode" {{checked settings.compactMode}}>
-            </div>
-        </div>
-        <div class="form-group">
-            <label for="hideNumberInput">{{localize "DICE_TRAY.DiceRows.hideNumberInput.label"}}</label>
-            <div class="form-fields">
-                <input id="hideNumberInput" type="checkbox" name="hideNumberInput" {{checked settings.hideNumberInput}} {{disabled (not settings.compactMode)}}>
-            </div>
-        </div>
-        <div class="form-group">
-            <label for="hideNumberButtons">{{localize "DICE_TRAY.DiceRows.hideNumberButtons.label"}}</label>
-            <div class="form-fields">
-                <input id="hideNumberButtons" type="checkbox" name="hideNumberButtons" {{checked settings.hideNumberButtons}} {{disabled settings.compactMode}}>
-            </div>
-        </div>
-        {{#if showExtraButtons}}
-        <div class="form-group">
-            <label for="hideAdv">{{localize "DICE_TRAY.SETTINGS.hideAdv.name"}}</label>
-            <div class="form-fields">
-                <input id="hideAdv" type="checkbox" name="hideAdv" {{checked settings.hideAdv}}>
-            </div>
-        </div>
-        {{/if}}
-        <div class="form-group">
-            <label for="hideRollButton">{{localize "DICE_TRAY.DiceRows.hideRollButton.label"}}</label>
-            <div class="form-fields">
-                <input id="hideRollButton" type="checkbox" name="hideRollButton" {{checked settings.hideRollButton}}>
-            </div>
-        </div>
-    </fieldset>
-    <fieldset>
-        <legend>{{localize "DICE_TRAY.DiceRows.Preview"}}</legend>
-        <section class="sidebar-preview dice-rows flexcol">
-            {{>"modules/dice-calculator/templates/tray.hbs" dicerows=diceRows settings=settings }}
-        </section>
-    </fieldset>
+	<fieldset>
+		<div class="form-group">
+			<label for="compactMode">{{localize "DICE_TRAY.DiceRows.compactMode.label"}}</label>
+			<div class="form-fields">
+				<input id="compactMode" type="checkbox" name="compactMode" {{checked settings.compactMode}}>
+			</div>
+		</div>
+		<div class="form-group">
+			<label for="hideNumberInput">{{localize "DICE_TRAY.DiceRows.hideNumberInput.label"}}</label>
+			<div class="form-fields">
+				<input id="hideNumberInput" type="checkbox" name="hideNumberInput" {{checked settings.hideNumberInput}} {{disabled (not settings.compactMode)}}>
+			</div>
+		</div>
+		<div class="form-group">
+			<label for="hideNumberButtons">{{localize "DICE_TRAY.DiceRows.hideNumberButtons.label"}}</label>
+			<div class="form-fields">
+				<input id="hideNumberButtons" type="checkbox" name="hideNumberButtons" {{checked settings.hideNumberButtons}} {{disabled settings.compactMode}}>
+			</div>
+		</div>
+		{{#if showExtraButtons}}
+		<div class="form-group">
+			<label for="hideAdv">{{localize "DICE_TRAY.SETTINGS.hideAdv.name"}}</label>
+			<div class="form-fields">
+				<input id="hideAdv" type="checkbox" name="hideAdv" {{checked settings.hideAdv}}>
+			</div>
+		</div>
+		{{/if}}
+		<div class="form-group">
+			<label for="hideRollButton">{{localize "DICE_TRAY.DiceRows.hideRollButton.label"}}</label>
+			<div class="form-fields">
+				<input id="hideRollButton" type="checkbox" name="hideRollButton" {{checked settings.hideRollButton}}>
+			</div>
+		</div>
+	</fieldset>
+	<fieldset>
+		<legend>{{localize "DICE_TRAY.DiceRows.Preview"}}</legend>
+		<section class="sidebar-preview dice-rows flexcol">
+			{{>"modules/dice-calculator/templates/tray.hbs" dicerows=diceRows settings=settings }}
+		</section>
+	</fieldset>
 	<fieldset>
 		<legend>{{localize "DICE_TRAY.DiceRows.Pool"}}</legend>
 		<section class="sidebar-preview flexcol">
@@ -51,6 +51,6 @@
 				</div>
 				{{/each}}
 			</section>
-        </section>
+		</section>
 	</fieldset>
 </div>

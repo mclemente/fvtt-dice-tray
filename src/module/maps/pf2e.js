@@ -2,16 +2,22 @@ import GenericDiceMap from "./templates/template.js";
 
 // This is also used by the Starfinder 2e system. See _module.js
 export default class pf2eDiceMap extends GenericDiceMap {
+	/** @inheritdoc */
 	get buttonFormulas() {
 		if (game.settings.get("dice-calculator", "flatCheck")) {
 			return {
 				kh: 5,
-				kl: 11
+				kl: 11,
 			};
 		}
 		return super.buttonFormulas;
 	}
 
+	/**
+	 * Returns formatted localization string for a Flat Check.
+	 * @param {number} dc
+	 * @returns {string}
+	 */
 	flatCheckLabel(dc) {
 		return game.i18n.format("DICE_TRAY.SETTINGS.PF2E.flatCheckLabel", {
 			dc: game.i18n.format("PF2E.InlineAction.Check.DC", { dc }),
@@ -19,6 +25,7 @@ export default class pf2eDiceMap extends GenericDiceMap {
 		});
 	}
 
+	/** @inheritdoc */
 	get labels() {
 		if (game.settings.get("dice-calculator", "flatCheck")) {
 			const dc = game.i18n.localize("PF2E.Check.DC.Unspecific");
@@ -33,10 +40,11 @@ export default class pf2eDiceMap extends GenericDiceMap {
 			advantage: "DICE_TRAY.Fortune",
 			adv: "DICE_TRAY.For",
 			disadvantage: "DICE_TRAY.Misfortune",
-			dis: "DICE_TRAY.Mis"
+			dis: "DICE_TRAY.Mis",
 		};
 	}
 
+	/** @inheritdoc */
 	get settings() {
 		return {
 			flatCheck: {
@@ -44,11 +52,12 @@ export default class pf2eDiceMap extends GenericDiceMap {
 				hint: "DICE_TRAY.SETTINGS.PF2E.flatCheck.hint",
 				default: true,
 				type: Boolean,
-				onChange: () => CONFIG.DICETRAY.render()
-			}
+				onChange: () => CONFIG.DICETRAY.render(),
+			},
 		};
 	}
 
+	/** @inheritdoc */
 	_extraButtonsLogic(html) {
 		if (game.settings.get("dice-calculator", "flatCheck")) {
 			for (const button of html.querySelectorAll(".dice-tray__ad")) {

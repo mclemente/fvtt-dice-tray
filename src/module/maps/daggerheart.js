@@ -1,13 +1,15 @@
 import GenericDiceMap from "./templates/template.js";
 
 export default class daggerheartDiceMap extends GenericDiceMap {
+	/** @inheritdoc */
 	get buttonFormulas() {
 		return {
 			kh: "advantage",
-			kl: "disadvantage"
+			kl: "disadvantage",
 		};
 	}
 
+	/** @inheritdoc */
 	get dice() {
 		return {
 			"/dr": { img: "systems/daggerheart/assets/icons/dice/duality/DualityBW.svg", tooltip: _loc("DAGGERHEART.GENERAL.dualityRoll") },
@@ -17,6 +19,7 @@ export default class daggerheartDiceMap extends GenericDiceMap {
 		};
 	}
 
+	/** @inheritdoc */
 	get rows() {
 		const dice = this.dice;
 		const { d4, d6, d8, d10, d12 } = dice;
@@ -31,22 +34,24 @@ export default class daggerheartDiceMap extends GenericDiceMap {
 				"/fr": {
 					...dice["/fr"],
 					drawer: {
-						"/fr type=fear": dice["/fr type=fear"]
-					}
-				}
-			}
+						"/fr type=fear": dice["/fr type=fear"],
+					},
+				},
+			},
 		];
 	}
 
+	/** @inheritdoc */
 	get labels() {
 		return {
 			advantage: "DICE_TRAY.Advantage",
 			adv: "DICE_TRAY.Adv",
 			disadvantage: "DICE_TRAY.Disadvantage",
-			dis: "DICE_TRAY.Dis"
+			dis: "DICE_TRAY.Dis",
 		};
 	}
 
+	/** @inheritdoc */
 	_extraButtonsLogic(html) {
 		for (const button of html.querySelectorAll(".dice-tray__ad")) {
 			button.addEventListener("click", (event) => {
@@ -60,7 +65,7 @@ export default class daggerheartDiceMap extends GenericDiceMap {
 
 				if (match) {
 					const { term } = match.groups;
-					if (term === dataset.formula) chatVal = chatVal = "";
+					if (term === dataset.formula) chatVal = "";
 					else if (term) chatVal = chatVal.replace(term, dataset.formula);
 					else chatVal = `${chatVal} ${dataset.formula}=true`;
 				} else if (!chatVal) {

@@ -7,33 +7,35 @@ export default class GrimwildDiceMap extends TemplateDiceMap {
 
 	hideNumberButtons = true;
 
+	/** @inheritdoc */
 	get dice() {
 		return {
 			d: {
 				tooltip: "Dice",
 				label: "<i class=\"fas fa-dice-d6\"></i> d",
-				direction: "LEFT"
+				direction: "LEFT",
 			},
 			t: {
 				tooltip: "Thorns",
 				label: "<i class=\"fas fa-dice-d8\"></i> t",
-				direction: "LEFT"
+				direction: "LEFT",
 			},
 			p: {
 				tooltip: "Pool",
 				label: "<i class=\"fas fa-dice-d6\"></i> Pool",
-				direction: "LEFT"
+				direction: "LEFT",
 			},
-			...super.dice
+			...super.dice,
 		};
 	}
 
+	/** @inheritdoc */
 	get rows() {
 		const { d, t, p } = this.dice;
 		return [{ d, t, p }];
 	}
 
-	// Override the chat formula logic.
+	/** @inheritdoc */
 	updateChatDice(dataset, direction, html) {
 		// Retrieve the current chat value.
 		const chat = this.textarea;
@@ -56,7 +58,7 @@ export default class GrimwildDiceMap extends TemplateDiceMap {
 			"/publicroll", "/pr",
 			"/gmroll", "/gmr",
 			"/blindroll", "/broll", "/br",
-			"/selfroll", "/sr"
+			"/selfroll", "/sr",
 		].join("|");
 
 		// Convert our operation into math.
@@ -69,7 +71,7 @@ export default class GrimwildDiceMap extends TemplateDiceMap {
 		 * \\s* - Whitespace between roll and formula.
 		 * (\\d+[dp])* - Dice or pool, 4d, 4p, etc.
 		 * (\\d+t)* - Thorns, 4t
-		 * (.)* - Catch all for trailing characters. Used to snip off extras like "/r 4d6" becoming "/r 4d"
+		 * (.)* - Catch all for trailing characters. Used to snip off extras like "/r 4d6" becoming "/r 4d".
 		 */
 		const rollTextRegex = new RegExp(`(${messageModes})+\\s*(\\d+[dp])*(\\d+t)*(.)*`);
 		// Run the regex with capture groups for targeted replacement.

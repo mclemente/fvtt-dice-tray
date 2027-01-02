@@ -11,16 +11,7 @@
 		<div class="form-group">
 			<label>{{localize "DICE_TRAY.DiceCreator.Row.name"}}</label>
 			<div class="form-fields">
-				<input
-					type="number"
-					name="row"
-					value="{{row}}"
-					min="{{row}}"
-					max="{{maxRows}}"
-					steps="1"
-					required
-					{{ifThen (eq row maxRows) "readonly" ""}}
-				/>
+				<input type="number" name="row" value="{{row}}" min="{{row}}" max="{{maxRows}}" steps="1" required {{ifThen (eq row maxRows) "readonly" ""}} />
 			</div>
 			<p class="hint">{{localize "DICE_TRAY.DiceCreator.Row.hint"}}</p>
 		</div>
@@ -47,7 +38,7 @@
 		<div class="form-group">
 			<label>{{localize "DICE_TRAY.DiceCreator.Tooltip.name"}}</label>
 			<div class="form-fields">
-				<input type="text" name="dice.tooltip" value="{{dice.tooltip}}" placeholder="{{dice.key}}"/>
+				<input type="text" name="dice.tooltip" value="{{dice.tooltip}}" placeholder="{{dice.key}}" />
 			</div>
 			<p class="hint">{{localize "DICE_TRAY.DiceCreator.Tooltip.hint"}}</p>
 		</div>

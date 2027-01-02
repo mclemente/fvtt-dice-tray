@@ -22,19 +22,19 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 		window: {
 			icon: "fas fa-dice",
 			contentClasses: ["standard-form", "dice-tray-row-settings"],
-			title: "DICE_TRAY.SETTINGS.DiceRowSettings"
+			title: "DICE_TRAY.SETTINGS.DiceRowSettings",
 		},
 		actions: {
 			add: DiceRowSettings.#add,
-			reset: DiceRowSettings.#reset
-		}
+			reset: DiceRowSettings.#reset,
+		},
 	};
 
 	static PARTS = {
 		diceRows: {
-			template: "./modules/dice-calculator/templates/DiceRowSettings.hbs"
+			template: "./modules/dice-calculator/templates/DiceRowSettings.hbs",
 		},
-		footer: { template: "templates/generic/form-footer.hbs" }
+		footer: { template: "templates/generic/form-footer.hbs" },
 	};
 
 	settings;
@@ -45,6 +45,7 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 		return keys;
 	}
 
+	/** @inheritdoc */
 	_prepareContext(options) {
 		this.settings ??= DiceRowSettings.settingsKeys.reduce((obj, key) => {
 			obj[key] = game.settings.get("dice-calculator", key);
@@ -59,11 +60,12 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 			buttons: [
 				{ type: "button", icon: "fa-solid fa-plus", label: "DICE_TRAY.DiceCreator.CreateDice", action: "add" },
 				{ type: "submit", icon: "fa-solid fa-save", label: "SETTINGS.Save" },
-				{ type: "button", icon: "fa-solid fa-undo", label: "SETTINGS.Reset", action: "reset" }
-			]
+				{ type: "button", icon: "fa-solid fa-undo", label: "SETTINGS.Reset", action: "reset" },
+			],
 		};
 	}
 
+	/** @inheritdoc */
 	_onRender(context, options) {
 		super._onRender(context, options);
 		let dragged;
@@ -76,7 +78,7 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 				const { drawer, key, origin } = dragData;
 
 				const buttons = [...row.children].filter((el) =>
-					el.dataset.formula !== key && el.matches(".dice-tray__button")
+					el.dataset.formula !== key && el.matches(".dice-tray__button"),
 				);
 				let button;
 				let nearestDistance = Infinity;
@@ -113,7 +115,7 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 									?? this.diceRows[row][drawer]?.drawer[key]
 									?? dice[key];
 								return [key, path];
-							})
+							}),
 					);
 					// Moved out of a Drawer
 					if (drawer) {
@@ -193,7 +195,7 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 				}
 				this.dice = this.dice = Object.fromEntries(
 					Object.entries(this.dice)
-						.sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+						.sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true })),
 				);
 				this.render(false);
 			});
@@ -255,7 +257,7 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 		this.element
 			.querySelectorAll(".dice-tray__math button, .dice-tray__stacked button, .dice-tray__roll")
 			.forEach((button) =>
-				button.addEventListener("click", (event) => event.preventDefault())
+				button.addEventListener("click", (event) => event.preventDefault()),
 			);
 	}
 
@@ -286,7 +288,7 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 			originalKey: key,
 			row,
 			insideDrawer,
-			settings: this.settings
+			settings: this.settings,
 		});
 		this.renderChild(dc);
 	}
@@ -298,7 +300,7 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 		maxRows = (nextRow !== -1 ? nextRow : this.diceRows.length) + 1;
 		const dc = new DiceCreator({
 			maxRows,
-			settings: this.settings
+			settings: this.settings,
 		});
 		this.renderChild(dc);
 	}
@@ -309,9 +311,9 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 			Object.entries(CONFIG.DICETRAY.dice)
 				.filter(([key]) =>
 					!this.diceRows.some(
-						(r) => r[key] || Object.values(r).some((d) => d.drawer?.[key])
-					)
-				)
+						(r) => r[key] || Object.values(r).some((d) => d.drawer?.[key]),
+					),
+				),
 		);
 		this.render(false);
 	}
@@ -325,7 +327,7 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 					await game.settings.set("dice-calculator", key, this.settings[key]);
 					forceRender = true;
 				}
-			})
+			}),
 		);
 		await Promise.all(
 			["diceRows", "dice"].map(async (s) => {
@@ -335,12 +337,13 @@ export class DiceRowSettings extends HandlebarsApplicationMixin(ApplicationV2) {
 					await game.settings.set("dice-calculator", s, this[s]);
 					forceRender = true;
 				}
-			})
+			}),
 		);
 		if (forceRender) Hooks.callAll("dice-calculator.forceRender");
 	}
 
-	async close(options={}) {
+	/** @inheritdoc */
+	async close(options = {}) {
 		this.children.forEach((c) => c.close());
 		await super.close(options);
 	}

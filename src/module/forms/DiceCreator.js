@@ -20,17 +20,18 @@ export class DiceCreator extends HandlebarsApplicationMixin(ApplicationV2) {
 		window: {
 			icon: "fas fa-dice",
 			contentClasses: ["standard-form", "dice-tray-dice-creator"],
-			title: "DICE_TRAY.SETTINGS.DiceCreator"
-		}
+			title: "DICE_TRAY.SETTINGS.DiceCreator",
+		},
 	};
 
 	static PARTS = {
 		diceCreator: {
-			template: "./modules/dice-calculator/templates/DiceCreator.hbs"
+			template: "./modules/dice-calculator/templates/DiceCreator.hbs",
 		},
-		footer: { template: "templates/generic/form-footer.hbs" }
+		footer: { template: "templates/generic/form-footer.hbs" },
 	};
 
+	/** @inheritdoc */
 	_prepareContext(options) {
 		const { dice, insideDrawer, maxRows, row, settings } = this.object;
 		const label = dice?.key ? "SETTINGS.Save" : "DICE_TRAY.DiceCreator.CreateDice";
@@ -42,13 +43,13 @@ export class DiceCreator extends HandlebarsApplicationMixin(ApplicationV2) {
 			settings,
 			buttons: [
 				{ type: "submit", icon: "fa-solid fa-save", label },
-			]
+			],
 		};
 	}
 
 	#cleanDiceData(dice) {
 		const clean = Object.fromEntries(
-			Object.entries(dice).filter(([k, v]) => k !== "key" && v !== "")
+			Object.entries(dice).filter(([k, v]) => k !== "key" && v !== ""),
 		);
 		if (!clean.img) {
 			clean.label ??= dice.key;
@@ -76,13 +77,14 @@ export class DiceCreator extends HandlebarsApplicationMixin(ApplicationV2) {
 		if (row !== undefined) {
 			// Account for row being 1-index for better UX
 			row--;
-			this.#submitRow(dice, row );
+			this.#submitRow(dice, row);
 		} else {
 			this.parent.dice[dice.key] = this.#cleanDiceData(dice);
 		}
 	}
 
-	async close(options={}) {
+	/** @inheritdoc */
+	async close(options = {}) {
 		if (options.submitted) this.parent.render({ force: true });
 		await super.close(options);
 	}

@@ -5,28 +5,29 @@
 		"link-project": "gulp link",
 		"clean": "gulp clean",
 		"clean:link": "gulp link --clean",
-		"lint": "eslint --ext .js,.cjs,.mjs .",
-		"lint:fix": "eslint --ext .js,.cjs,.mjs --fix .",
-		"format": "prettier --write \"./**/*.(js|cjs|mjs|json|yml|css)\""
+		"lint": "eslint src/module/**/* src/templates/**/*",
+		"lint:fix": "eslint --fix src/module/**/* src/templates/**/*"
 	},
 	"devDependencies": {
+		"@eslint/eslintrc": "^3.3.7",
+		"@eslint/js": "^10.0.1",
+		"@html-eslint/eslint-plugin": "^0.70.0",
+		"@html-eslint/parser": "^0.70.0",
 		"@rollup/plugin-node-resolve": "^15.2.3",
 		"@rollup/stream": "^3.0.1",
+		"@stylistic/eslint-plugin": "^6.1.2",
 		"@typhonjs-fvtt/eslint-config-foundry.js": "^0.8.0",
-		"eslint": "^8.52.0",
+		"eslint": "^10.17.0",
+		"eslint-plugin-jsdoc": "^65.12.2",
 		"fs-extra": "^11.1.1",
+		"globals": "^17.15.1",
 		"gulp": "^4.0.2",
 		"gulp-autoprefixer": "^9.0.0",
-		"gulp-sourcemaps": "^3.0.0",
 		"gulp-dart-sass": "^1.1.0",
-		"lint-staged": "^15.0.2",
+		"gulp-sourcemaps": "^3.0.0",
 		"rollup": "^2.79.1",
 		"vinyl-buffer": "^1.0.1",
 		"vinyl-source-stream": "^2.0.0",
 		"yargs": "^17.7.2"
-	},
-	"lint-staged": {
-		"*.(js|cjs|mjs)": "eslint --fix",
-		"*.(json|yml|css)": "prettier --write"
 	}
 }

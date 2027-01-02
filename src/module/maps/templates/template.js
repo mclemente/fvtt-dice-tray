@@ -8,22 +8,22 @@ export default class TemplateDiceMap {
 
 	_rightClickCommand;
 
-	/** Default value of the Compact Mode setting */
+	/** Default value of the Compact Mode setting. */
 	compactMode = this.rows.length < 2 && Object.keys(this.rows[0]).length < 7;
 
-	/** Default value of the Hide Number Input setting */
+	/** Default value of the Hide Number Input setting. */
 	hideNumberInput = false;
 
-	/** Default value of the Hide Number +/- setting */
+	/** Default value of the Hide Number +/- setting. */
 	hideNumberButtons = false;
 
-	/** Default value of the Hide Roll Button setting */
+	/** Default value of the Hide Roll Button setting. */
 	hideRollButton = false;
 
-	/** Unmark the KH/KL buttons if a roll is made */
+	/** Unmark the KH/KL buttons if a roll is made. */
 	removeAdvOnRoll = true;
 
-	/** Shows the KH/KL buttons */
+	/** Shows the KH/KL buttons. */
 	showExtraButtons = true;
 
 	template = "modules/dice-calculator/templates/tray.hbs";
@@ -31,7 +31,7 @@ export default class TemplateDiceMap {
 	#appliedDropListener;
 
 	/**
-	 * The formula that will be rendered on the KH/KL buttons
+	 * The formula that will be rendered on the KH/KL buttons.
 	 * @returns {{}}
 	 *
 	 * @example Making the buttons be +1/-1 for additional logic
@@ -44,7 +44,7 @@ export default class TemplateDiceMap {
 	get buttonFormulas() {
 		return {
 			kh: "kh",
-			kl: "kl"
+			kl: "kl",
 		};
 	}
 
@@ -111,7 +111,7 @@ export default class TemplateDiceMap {
 	}
 
 	/**
-	 * Base Data of a Dice Row
+	 * Base Data of a Dice Row.
 	 * @typedef {DiceButton & { drawer?: Object<string, DiceButton>}} DiceRow
 	 */
 
@@ -133,10 +133,14 @@ export default class TemplateDiceMap {
 			advantage: "DICE_TRAY.KeepHighest",
 			adv: "KH",
 			disadvantage: "DICE_TRAY.KeepLowest",
-			dis: "KL"
+			dis: "KL",
 		};
 	}
 
+	/**
+	 * Returns the value of the Right Click Command setting.
+	 * @returns {"decrease"|"roll"}
+	 */
 	get rightClickCommand() {
 		this._rightClickCommand ??= game.settings.get("dice-calculator", "rightClickCommand");
 		return this._rightClickCommand;
@@ -149,6 +153,9 @@ export default class TemplateDiceMap {
 		return {};
 	}
 
+	/**
+	 * Returns the active textarea of the chatlog.
+	 */
 	get textarea() {
 		const proseMirror = document.getElementById("chat-message") ?? ui.chat.popout?.element;
 		const editorContent = proseMirror?.querySelector(".editor-content.ProseMirror");
@@ -161,6 +168,11 @@ export default class TemplateDiceMap {
 		};
 	}
 
+	/**
+	 * Tricks the game to act as if a message was sent from the chatlog.
+	 * @param {string} formula
+	 * @returns {Promise<ChatMessage|void>}
+	 */
 	async roll(formula) {
 		return await ui.chat.processMessage(formula);
 	}
@@ -178,6 +190,10 @@ export default class TemplateDiceMap {
 		}
 	}
 
+	/**
+	 * Attach event listeners to the rendered content.
+	 * @param {HTMLElement} html
+	 */
 	applyListeners(html) {
 		let blur = false;
 		let longPress = false;
@@ -186,11 +202,10 @@ export default class TemplateDiceMap {
 		let leaveTimer;
 		let tooltipDirection;
 
-		function cancelTimer(timer) {
-			if (!timer) return;
-			clearTimeout(timer);
-			timer = null;
-		}
+		const cancelTimer = (timer) => {
+			if (timer) clearTimeout(timer);
+			return null;
+		};
 		const drawers = html.querySelectorAll(".dice-tray__drawer");
 		const drawerDoors = html.querySelectorAll(".dice-tray button[data-drawer]");
 		// Auto-focuses on the chat box but wait for any drag events
@@ -241,13 +256,13 @@ export default class TemplateDiceMap {
 				}
 				blur = false;
 				pointerDownEvent = null;
-				cancelTimer(holdTimer);
+				holdTimer = cancelTimer(holdTimer);
 			});
 			button.addEventListener("pointerleave", (event) => {
-				cancelTimer(holdTimer);
+				holdTimer = cancelTimer(holdTimer);
 				if (drawer && !drawer.hidden) {
 					leaveTimer = setTimeout(() => {
-						cancelTimer(leaveTimer);
+						leaveTimer = cancelTimer(leaveTimer);
 						drawerDoor.dataset.tooltipDirection = tooltipDirection;
 						drawer.hidden = true;
 					}, 500);
@@ -255,7 +270,7 @@ export default class TemplateDiceMap {
 			});
 			button.addEventListener("pointerenter", (event) => {
 				if (drawer && !drawer.hidden) {
-					cancelTimer(leaveTimer);
+					leaveTimer = cancelTimer(leaveTimer);
 				}
 			});
 			if (drawer && !insideDrawer) {
@@ -360,7 +375,7 @@ export default class TemplateDiceMap {
 				const { formula } = event.currentTarget.dataset;
 
 				if (Number.isNumeric(formula)) {
-					const modVal = html.querySelector('input[name="dice.tray.modifier"]');
+					const modVal = html.querySelector("input[name=\"dice.tray.modifier\"]");
 					modVal.value = (Number(modVal.value) || 0) + Number(formula);
 					this.applyModifier(html);
 				}
@@ -368,7 +383,7 @@ export default class TemplateDiceMap {
 				event.target.blur();
 			});
 		});
-		/** Clicking the Roll button clears and hides all orange number flags, and unmark the KH/KL keys */
+		/** Clicking the Roll button clears and hides all orange number flags, and unmark the KH/KL keys. */
 		html.querySelector(".dice-tray__roll")?.addEventListener("click", async (event) => {
 			event.preventDefault();
 			await this.roll(this.textarea.value);
@@ -377,6 +392,10 @@ export default class TemplateDiceMap {
 		});
 	}
 
+	/**
+	 * Attach a Drop event listener to the whole document.
+	 * @returns {void}
+	 */
 	applyDropListener() {
 		if (this.#appliedDropListener) return;
 		document.documentElement.addEventListener("drop", async (event) => {
@@ -398,13 +417,16 @@ export default class TemplateDiceMap {
 		this.#appliedDropListener = true;
 	}
 
+	/**
+	 * Renders the template.
+	 */
 	async render() {
 		const content = await foundry.applications.handlebars.renderTemplate(this.template, {
 			dicerows: game.settings.get("dice-calculator", "diceRows"),
 			settings: DiceRowSettings.settingsKeys.reduce((obj, key) => {
 				obj[key] = game.settings.get("dice-calculator", key);
 				return obj;
-			}, {})
+			}, {}),
 		});
 
 		if (this.rendered) this.element.remove();
@@ -420,7 +442,7 @@ export default class TemplateDiceMap {
 	}
 
 	/**
-	 * Clears the dice tray's orange markers
+	 * Clears the dice tray's orange markers.
 	 */
 	reset() {
 		this.textarea.value = "";
@@ -440,7 +462,7 @@ export default class TemplateDiceMap {
 	}
 
 	/**
-	 * Creates the KH/KL buttons
+	 * Creates the KH/KL buttons.
 	 * @param {HTMLElement} html
 	 */
 	_createExtraButtons(html) {
@@ -706,15 +728,12 @@ export default class TemplateDiceMap {
 			if (!khl.includes(newKhl)) {
 				newCount = keep;
 				newKeep = newCount - 1;
-				khl = newKhl;
 			}
 			// Toggling off adv/dis
 			else {
 				newCount = keep > 2 ? keep : newCount;
 				newKeep = 0;
 			}
-		} else {
-			khl = newKhl;
 		}
 
 		// Limit the count to 2 when adding adv/dis to avoid accidental super advantage.
@@ -736,10 +755,13 @@ export default class TemplateDiceMap {
 		// Return an object with the updated text and the new count.
 		return {
 			content: result,
-			count: newCount
+			count: newCount,
 		};
 	}
 
+	/**
+	 * Toggles the tray popout.
+	 */
 	async togglePopout() {
 		this.popout ??= new DiceTrayPopOut();
 		if (this.popout.rendered) await this.popout.close({ animate: false });

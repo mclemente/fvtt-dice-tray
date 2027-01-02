@@ -1,7 +1,4 @@
-<button class="dice-tray__button"
-	data-formula="{{key}}"
-	data-tooltip="{{#if data.tooltip}}{{data.tooltip}}{{else}}{{key}}{{/if}}"
-	data-tooltip-direction="{{~#if data.direction~}}
+<button class="dice-tray__button" data-formula="{{key}}" data-tooltip="{{#if data.tooltip}}{{data.tooltip}}{{else}}{{key}}{{/if}}" data-tooltip-direction="{{~#if data.direction~}}
 		{{~data.direction~}}
 		{{~else~}}
 			{{~#if insideDrawer~}}
@@ -9,10 +6,7 @@
 			{{~else~}}
 				UP
 			{{~/if~}}
-		{{~/if~}}"
-	{{#if data.drawer}}data-drawer="{{key}}"{{/if}}
-	draggable="true"
-	>
+		{{~/if~}}" {{#if data.drawer}}data-drawer="{{key}}" {{/if}} draggable="true">
 	<span class="dice-tray__flag dice-tray__flag--{{key}} hide"></span>
 	{{!-- Image (and label, optionally) --}}
 	{{#if data.img}}
